@@ -1,27 +1,35 @@
 # Story to Tests
 
-An interactive QA workbench. Rehearse a discount-code story at Purr-chase Market, a miniature Three.js grocery store, then turn the story and unanswered questions into draft tests.
+Story to Tests helps QA turn user stories into draft test cases. Paste a story and its acceptance criteria to see what you can test, which criteria have coverage, and what the team still needs to decide.
 
-## Open the app
+The project includes a 3D demo at **Purr-chase Market**. A red panda shopper brings groceries to a calico cashier. The sample checkout applies a 10% discount to a $50 cart. Other scenarios pause at the register so you can decide what should happen before writing the test.
 
-Open `index.html` in a modern browser. The app includes Three.js and has no network, installation, account, or API key requirements. If WebGL is unavailable, the scenario controls, QA review, and Markdown export still work.
+## Try the checkout demo
 
-1. Open **Scenario shelf** to play any numbered ticket. Edit the Shopper, Action, and Outcome cards if you want to change the main story.
-2. Select **Add scenario**, give it a name, and paste acceptance criteria. **Add & play** adds a replayable ticket and plays each criterion’s setup, action, and result in the checkout scene. Given / When / Then works best.
-3. Use **Pause playback** to read a step. Each built-in variation stops at a QA question. **Replay scenario** lets you watch the setup again. Pick a suggestion or write your own expected behavior. **Replay with this answer** appears when you enter an answer. It saves your answer and replays the checkout with the expected result on the register. **Save & next scenario** saves it and moves on immediately. You can also leave the question open.
-4. Revisit any question in **Checkout review notes**. Choose an option, edit an answer, or reopen the question there.
-5. Select **Send to QA review** and then **Copy as Markdown**. Sending replaces the workbench text with the checkout story, custom criteria, and decisions so far.
+1. Download or clone this repository and open `index.html` in your browser. No installation, server, or API key is required.
+2. Open **Scenario shelf** and pick a ticket. Start with the valid discount, or jump straight to an expired code, a mistyped code, a cart below the minimum spend, a second discount, or excluded items.
+3. When the scene pauses, pick a suggestion, write your own expected behavior, or leave the question open. **Replay with this answer** shows your decision at the register. You can revisit it in **Checkout review notes**.
+4. Select **Send to QA review**, then **Copy as Markdown** to take the draft tests and open questions into a ticket or team discussion.
 
-The 3D scene uses the same grocery checkout for every rehearsal. Custom criteria drive what appears at each step, with motion cues for common checkout actions. Custom tickets and notes stay open for the current page session. To review other flows, paste a story and acceptance criteria into the QA workbench. The review uses local rules and leaves unspecified results marked **Needs clarification**. Story text stays in the current page unless you copy it to the clipboard.
+Use **Add scenario** to rehearse your own acceptance criteria in the checkout scene. **Given / When / Then** works well for separating setup, action, and expected result. You can also rotate and zoom the scene or explore the shop while you’re there.
 
-## Explore the shop
+## Use it for your own QA work
 
-Drag the scene or open **Camera** to rotate the view. Use the zoom buttons, the slider, or a two-finger pinch to get closer. With the scene focused, use the arrow keys, **+** and **−**, or **0** to reset. **Explore shop** opens hotspots at the bakery, produce stand, and cashier.
+Paste any user story and its acceptance criteria into the **QA workbench**, then select **Review story**. You’ll get:
 
-## Add it to GitHub
+- **Gaps** with questions about missing or ambiguous requirements.
+- **Draft tests** with setup, actions, expected results, and relevant failure or boundary cases.
+- **Coverage** mapping each draft to an acceptance criterion.
 
-Copy `index.html` into a folder such as `tools/story-to-tests/` in your repository. For a standalone GitHub Pages site, place it at the root of the branch or folder configured as the Pages source. The generated HTML is self-contained and requires no build at deploy time.
+The review uses rules in your browser. When it can’t identify an expected result, it flags the draft as **Needs clarification**. Stories, custom scenarios, and notes stay in the current page session. Copy the report to keep it.
 
-For future edits, keep the full source folder. Edit `checkout-scene.js` for the Three.js scene, `checkout-ui.js` for the walkthrough, `checkout.html` and `checkout.css` for the layout,  `checkout-variations.js` for the five variations, or `workbench.html` for the rule-based review. Run `python3 build.py` to refresh `index.html`.
+## Edit and rebuild
 
-Three.js r160.1 is bundled under the MIT license in `vendor/THREE-LICENSE.txt`. The scene, materials, and illustrations are generated in the browser.
+- `checkout-scene.js` contains the Three.js shop and animations.
+- `checkout-ui.js` and `checkout-variations.js` control playback and the built-in cases.
+- `checkout.html` and `checkout.css` define the checkout interface.
+- `workbench.html` contains the rule-based review and report.
+
+Run `python3 build.py` from the repository root after editing, then reopen the generated `index.html`.
+
+Three.js 0.160.1 is bundled under the MIT license. See [the Three.js license](vendor/THREE-LICENSE.txt).
