@@ -1,0 +1,134 @@
+<nav class="workbench-nav" aria-label="Story to Tests">
+  <a href="#checkout">Checkout</a><a href="#scenario-shelf">Scenario shelf</a><a href="#scenario-notes" id="notes-nav" hidden>Review notes <span id="nav-note-count"></span></a><a href="#qa-workbench">QA workbench</a>
+</nav>
+<section id="checkout" class="rehearsal" aria-labelledby="rehearsal-title">
+  <div class="stage">
+    <div id="checkout-scene" class="scene" role="img" tabindex="0" aria-describedby="camera-hint" aria-label="Purr-chase Market, a 3D grocery shop with a red panda shopper and a calico cat cashier"></div>
+    <button type="button" id="scene-question" class="scene-question" aria-controls="qa-card" hidden>QA question</button>
+    <div class="scene-top"><span class="scene-label"><i></i> PURR-CHASE MARKET</span>
+      <button type="button" id="orbit" class="scene-button" aria-controls="camera-panel" aria-expanded="false">Camera</button>
+    </div>
+    <div id="camera-panel" class="camera-panel" role="group" aria-label="Camera controls" hidden>
+      <div class="camera-row"><strong>Rotate</strong><div>
+        <button type="button" class="scene-button" id="rotate-left" aria-label="Rotate camera left">↶</button>
+        <button type="button" class="scene-button" id="rotate-right" aria-label="Rotate camera right">↷</button>
+      </div></div>
+      <label class="camera-row" for="camera-zoom"><strong>Zoom</strong><output id="camera-zoom-value" for="camera-zoom">100%</output></label>
+      <input id="camera-zoom" class="camera-slider" type="range" min="75" max="165" step="5" value="100">
+      <div class="camera-row"><strong>Shopper</strong><div>
+        <button type="button" id="walk-back" class="scene-button" aria-label="Walk away from checkout">↤</button>
+        <button type="button" id="walk-forward" class="scene-button" aria-label="Walk toward checkout">↦</button>
+      </div></div>
+      <button type="button" id="reset-camera" class="scene-button reset-camera">Reset view</button>
+    </div>
+    <p id="camera-hint" class="sr-only">Drag or use the arrow keys to change angle. Pinch, or use plus and minus to zoom. Press zero to reset.</p>
+    <div id="shop-spots" class="shop-spots" aria-label="Explore the shop" hidden>
+      <button type="button" data-stop="bakery" class="shop-spot" aria-pressed="false">Bakery</button>
+      <button type="button" data-stop="produce" class="shop-spot" aria-pressed="false">Produce</button>
+      <button type="button" data-stop="cashier" class="shop-spot" aria-pressed="false">Cashier</button>
+    </div>
+    <div id="shop-detail" class="shop-detail" hidden>
+      <div><strong id="shop-detail-title"></strong><button type="button" id="close-shop-detail" class="scene-button" aria-label="Close shop detail">×</button></div>
+      <p id="shop-detail-text" role="status"></p>
+    </div>
+    <p id="scene-caption" class="scene-caption" hidden></p>
+    <div id="scene-outcome" class="scene-outcome" hidden>
+      <span class="eyebrow">EXPECTED RESULT</span><p id="scene-outcome-text"></p>
+    </div>
+    <div class="scene-bottom">
+      <div class="receipt" aria-live="polite"><span id="receipt-state">OPEN REGISTER</span><strong id="receipt-total">$50.00</strong><small id="receipt-code">No code applied</small></div>
+      <div class="view-actions">
+        <button type="button" id="explore-shop" class="scene-button" aria-controls="shop-spots" aria-expanded="false">Explore shop</button>
+        <div class="view-zoom" aria-label="Zoom the shop"><button type="button" id="zoom-out" class="scene-button" aria-label="Zoom out">−</button><button type="button" id="zoom-in" class="scene-button" aria-label="Zoom in">+</button></div>
+      </div>
+    </div>
+    <p id="scene-fallback" class="scene-fallback" hidden>The checkout can continue in the controls beside the scene. This browser couldn’t start the 3D view.</p>
+  </div>
+  <div class="rehearsal-panel">
+    <div class="rehearsal-top"><span class="eyebrow">SCENARIO BUILDER</span><a class="text-button" href="#scenario-shelf">Choose scenario</a></div>
+    <h2 id="rehearsal-title">At the checkout</h2>
+    <p class="rehearsal-intro">Build a checkout story one detail at a time, then play it out with your shopper.</p>
+    <ol class="steps" aria-label="Scenario steps">
+      <li><button type="button" data-step="0" aria-current="step">1<span>Shopper</span></button></li>
+      <li><button type="button" data-step="1">2<span>Action</span></button></li>
+      <li><button type="button" data-step="2">3<span>Outcome</span></button></li>
+    </ol>
+    <div id="step-card" class="step-card">
+      <label id="step-label" for="step-input"></label>
+      <p id="step-hint"></p>
+      <textarea id="step-input" maxlength="350" rows="2" aria-describedby="step-hint"></textarea>
+      <div class="step-actions"><button class="text-button reset-builder" id="reset-checkout" type="button">Reset sample</button><button type="button" class="text-button" id="previous-step">Back</button><button class="primary" id="next-step" type="button">Next</button></div>
+    </div>
+    <div id="play-card" class="step-card" hidden>
+      <p id="variation-progress" class="variation-progress" hidden></p>
+      <p id="play-status" class="play-status" role="status"></p>
+      <dl id="checkout-calculation" class="checkout-calculation" aria-label="Discount calculation" hidden>
+        <div><dt>Subtotal</dt><dd id="calculation-subtotal"></dd></div>
+        <div><dt id="calculation-label">SAVE10</dt><dd id="calculation-discount"></dd></div>
+        <div><dt>Total</dt><dd id="calculation-total"></dd></div>
+      </dl>
+      <div class="play-actions">
+        <button id="play-scenario" class="primary" type="button">Play scenario</button>
+        <button id="pause-playback" class="secondary" type="button" hidden>Pause playback</button>
+      </div>
+    </div>
+    <section id="variation-invite" class="variation-invite" aria-labelledby="variation-title" hidden>
+      <span id="variation-kicker" class="eyebrow">CHECKOUT COMPLETE</span>
+      <h3 id="variation-title" tabindex="-1">Try another scenario?</h3>
+      <p id="variation-description">Five checkout variations are ready. Start with an expired code and decide what the register should do.</p>
+      <div class="invite-actions">
+        <a class="primary shelf-link" href="#scenario-shelf">Choose another scenario</a>
+        <button id="review-run" class="text-button" type="button">Review this run</button>
+      </div>
+    </section>
+    <div id="qa-card" class="question-card" hidden>
+      <span id="qa-question-step" class="eyebrow">SCENE PAUSED · QA QUESTION</span>
+      <label id="qa-question" for="qa-answer"></label>
+      <p id="qa-context"></p>
+      <div id="qa-suggestions" class="question-suggestions" aria-label="Suggested starting points"></div>
+      <textarea id="qa-answer" maxlength="1200" rows="2" placeholder="Choose an option above or write your own expected behavior…"></textarea>
+      <div class="question-actions">
+        <button type="button" class="primary" id="play-answer" disabled>Replay with this answer</button>
+        <button type="button" class="secondary" id="save-answer" disabled>Save &amp; next scenario</button>
+        <button type="button" class="text-button" id="leave-open">Leave open</button>
+      </div>
+      <p id="qa-feedback" class="play-status" role="status"></p>
+    </div>
+    <section id="played-answer" class="played-answer" aria-labelledby="played-answer-title" hidden>
+      <h3 id="played-answer-title" tabindex="-1">Expected result played</h3>
+      <p id="played-answer-text"></p>
+      <div class="question-actions">
+        <button type="button" class="primary" id="played-answer-next">Next scenario</button>
+        <button type="button" class="text-button" id="played-answer-edit">Edit answer</button>
+      </div>
+    </section>
+    <div class="review-actions"><button id="send-scenario" class="text-button" type="button">Send to QA review</button><p id="scenario-error" class="error" role="alert" hidden></p></div>
+  </div>
+</section>
+<section id="scenario-shelf" class="scenario-shelf panel" aria-labelledby="shelf-title">
+  <header class="shelf-header">
+    <div><span class="eyebrow">PURR-CHASE MARKET</span><h2 id="shelf-title" tabindex="-1">Scenario shelf</h2>
+    <p>Pick a ticket to play any checkout scene. Come back to replay it anytime.</p></div>
+    <button class="secondary" type="button" id="add-scenario-top">+ Add scenario</button>
+  </header>
+  <div id="scenario-tickets" class="scenario-tickets"></div>
+</section>
+<dialog id="custom-scenario" class="scenario-dialog" aria-labelledby="custom-title">
+  <form id="custom-scenario-form">
+    <div class="shelf-header"><h2 id="custom-title">Add a scenario</h2><button class="text-button" type="button" id="close-custom">Close</button></div>
+    <p class="custom-hint">The checkout scene will play through the setup, action, and expected result in your criteria.</p>
+    <label class="field"><span>Scenario name</span><input id="custom-name" maxlength="80" placeholder="e.g. Remove a coupon" required></label>
+    <label class="field"><span>Acceptance criteria</span><textarea id="custom-criteria" maxlength="12000" rows="6" required placeholder="Given a shopper has a discount applied&#10;When the cashier removes the coupon&#10;Then the total returns to the original amount"></textarea></label>
+    <div class="custom-actions"><button type="button" class="text-button" id="use-custom-example">Use example</button><button type="submit" class="primary">Add &amp; play</button></div>
+    <p id="custom-error" class="error" role="alert" hidden></p>
+  </form>
+</dialog>
+<section id="scenario-notes" class="scenario-notes panel" aria-labelledby="scenario-notes-title" hidden>
+  <div class="notes-header">
+    <div><h2 id="scenario-notes-title">Checkout review notes</h2><p>Open a card to choose a suggestion, edit it, or write your own answer.</p></div>
+    <span id="notes-count" class="notes-count"></span>
+  </div>
+  <div id="scenario-note-cards" class="note-cards"></div>
+</section>
+<p id="notes-announcement" class="sr-only" role="status"></p>
+<div id="qa-workbench" class="workbench-heading"><div><span class="eyebrow">STORY REVIEW</span><h2>QA workbench</h2></div><p>Review the checkout story or paste a different ticket.</p></div>

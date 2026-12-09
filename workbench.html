@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Review acceptance criteria, find unanswered questions, and draft traceable QA tests.">
+<title>Story to Tests · QA Workbench</title>
+<style>
+:root{color-scheme:light;--ink:#172924;--muted:#52675d;--bg:#eff4ef;--paper:#fff;--line:#dce6dd;--green:#175942;--mint:#ddf3e6;--yellow:#fbf0d6;--amber:#695017;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #26836a;outline-offset:3px}button:disabled{cursor:default;opacity:.55}
+.top{background:#102e25;color:#fff}.top-inner,main,.foot{max-width:1240px;margin:auto;padding-inline:28px}.top-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#a9e2bb;color:#123a2b;font:900 20px var(--mono)}.local{color:#d4eddd;font-size:.84rem;display:flex;align-items:center;gap:8px}.local::before{content:"";width:7px;height:7px;border-radius:50%;background:#9be0b4}
+.hero{padding-block:40px 27px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.35rem,6vw,4.25rem);line-height:1;letter-spacing:-.074em;margin-bottom:13px}.hero p{max-width:610px;color:var(--muted);font-size:1.05rem}
+.workspace{display:grid;grid-template-columns:minmax(300px,.84fr) minmax(440px,1.16fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 24px #28493408;min-width:0}.editor,.report-header{padding:23px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.panel-head h2{font-size:1.25rem;letter-spacing:-.035em}.quiet,.secondary{font-size:.86rem;font-weight:700;color:var(--green);background:#fff;border:1px solid #cddcd1;border-radius:8px;padding:7px 11px}.quiet:hover,.secondary:hover{background:#edf6ef}.quiet{border-color:transparent;background:#edf6ef}.field{display:block;margin-bottom:16px}.field span{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}.field small{font-weight:500;color:var(--muted);margin-left:5px;font-size:.8rem}textarea{resize:vertical;width:100%;min-height:108px;border:1px solid #cad9ce;border-radius:9px;background:#f8fbf8;color:var(--ink);padding:11px 12px;display:block;font-size:.93rem;line-height:1.55}#criteria{min-height:164px}textarea::placeholder{color:#65776c}.actions{display:flex;align-items:center;gap:9px}.primary{background:var(--green);color:white;border:1px solid var(--green);border-radius:9px;padding:9px 16px;font-weight:750}.primary:hover{background:#104a36}.clear{background:transparent;color:var(--muted);border:0;padding:8px 10px;font-weight:650;font-size:.88rem}.clear:hover{text-decoration:underline}.editor-note{color:var(--muted);font-size:.81rem;margin-top:13px}.error{color:#a12828;margin-top:10px;font-size:.9rem}
+.report-header{padding-bottom:16px}.report-header .panel-head{margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{background:#f2f7f3;border-radius:9px;padding:9px 12px;color:var(--muted);font-size:.82rem}.stat strong{display:block;color:var(--ink);font-size:1.35rem;line-height:1.2;font-variant-numeric:tabular-nums}.stat:first-child{background:var(--yellow);color:var(--amber)}
+.tabs{display:flex;gap:3px;padding-inline:20px;border-bottom:1px solid var(--line)}.tab{border:0;background:transparent;color:var(--muted);font-size:.88rem;font-weight:740;padding:10px 11px;border-bottom:2px solid transparent;margin-bottom:-1px}.tab[aria-selected=true]{border-color:var(--green);color:var(--green)}.tab:hover{color:var(--green)}
+#results{padding:16px 23px 22px;overflow-wrap:anywhere}.items{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:9px;padding:11px 13px}.item-title{font-size:.94rem;font-weight:750;display:flex;align-items:baseline;gap:9px}.item p,.item-body{font-size:.88rem;color:var(--muted);margin-top:4px}.id{font:700 .73rem var(--mono);border-radius:5px;padding:4px 6px;background:#e8f4ed;color:var(--green);white-space:nowrap}.id.warn{background:var(--yellow);color:var(--amber)}.case-kind{font-size:.78rem;color:var(--muted);margin:4px 0 0}.case-data{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 11px;margin:9px 0 0;font-size:.86rem}.case-data dt{font-weight:720}.case-data dd{margin:0;color:var(--muted);white-space:pre-line}summary{cursor:pointer}.empty{color:var(--muted);padding:12px 0;font-size:.93rem}.feedback{font-size:.82rem;color:var(--green);font-weight:700;margin:8px 0 0}.foot{font-size:.83rem;color:var(--muted);padding-block:18px 28px}
+[hidden]{display:none!important}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.hero{padding-top:31px}.top-inner,main,.foot{padding-inline:18px}}
+@media(max-width:420px){.editor,.report-header,#results{padding-inline:15px}.tabs{padding-inline:9px}.tab{padding-inline:8px}.stat{padding-inline:8px}.top-inner{height:58px}.local{font-size:.75rem}.panel-head{gap:7px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand"><span class="mark" aria-hidden="true">✓</span> QA Workbench</div><span class="local">Runs in your browser</span></div></header>
+<main>
+  <section class="hero" aria-labelledby="page-title"><h1 id="page-title">Story to Tests</h1><p>Paste a user story to spot gaps, draft QA scenarios, and see which acceptance criteria each test covers.</p></section>
+  <div class="workspace">
+    <form class="panel editor" id="story-form">
+      <div class="panel-head"><h2>Story input</h2><button type="button" class="quiet" id="sample">Load sample</button></div>
+      <label class="field"><span>User story</span><textarea id="story" maxlength="12000" placeholder="As a shopper, I want to apply a discount code so that I can save on my order."></textarea></label>
+      <label class="field"><span>Acceptance criteria <small>Optional</small></span><textarea id="criteria" maxlength="12000" aria-describedby="criteria-help" placeholder="Add one criterion per line, a numbered list, or Given / When / Then scenarios."></textarea></label>
+      <div class="actions"><button class="primary" type="submit">Review story</button><button class="clear" type="button" id="clear">Clear</button></div>
+      <p class="editor-note" id="criteria-help">Paste criteria here or include them under an Acceptance criteria heading in your story.</p>
+      <p class="error" id="form-error" role="alert" hidden></p>
+    </form>
+    <section class="panel" aria-labelledby="report-title">
+      <div class="report-header">
+        <div class="panel-head"><h2 id="report-title">Review report</h2><button class="secondary" id="copy" type="button" disabled>Copy as Markdown</button></div>
+        <div class="stats" id="stats" aria-label="Review totals" hidden>
+          <div class="stat"><strong id="gap-count"></strong>Questions</div><div class="stat"><strong id="test-count"></strong>Draft tests</div><div class="stat"><strong id="coverage-count"></strong>Criteria mapped</div>
+        </div>
+        <p id="feedback" class="feedback" role="status" hidden></p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Review report" hidden>
+        <button class="tab" role="tab" id="gaps-tab" aria-controls="results" aria-selected="true" type="button" data-tab="gaps">Gaps</button>
+        <button class="tab" role="tab" id="tests-tab" aria-controls="results" aria-selected="false" tabindex="-1" type="button" data-tab="tests">Draft tests</button>
+        <button class="tab" role="tab" id="coverage-tab" aria-controls="results" aria-selected="false" tabindex="-1" type="button" data-tab="coverage">Coverage</button>
+      </div>
+      <div id="results"><p class="empty">Review a story to see questions, draft tests, and coverage here.</p></div>
+    </section>
+  </div>
+</main>
+<footer class="foot">Rule-based review · Draft scenarios and questions for QA to verify</footer>
+
+<script id="review-engine">
+const clarification = "Needs clarification.";
+const rules = [
+  { title: "Code eligibility", detect: /\b(?:promo(?:tional)?|discount|voucher|coupon)\b/i, questions: [
+    { title: "Expired or inactive codes", prompt: "What happens when a shopper enters an expired or inactive code?", match: /\b(expir\w*|inactive)\b/i, setup: "An expired or inactive code exists.", action: "Enter the code and attempt to apply it." },
+    { title: "Combining and removing codes", prompt: "Can shoppers combine codes, and how does removing a code change their total?", match: /\b(stacking|stackable|combine|one code|multiple codes)\b[^.\n]*\b(remov\w*|recalculat\w*)\b|\b(remov\w*|recalculat\w*)\b[^.\n]*\b(stacking|stackable|combine|one code|multiple codes)\b/i, setup: "An eligible code is already applied.", action: "Try to apply another code, then remove the first code." },
+    { title: "Minimum spend and eligible items", prompt: "Which items count toward eligibility, and what happens just below, at, and above any minimum spend?", match: /\b(minimum spend|minimum order|eligible items|eligible products|no minimum)\b/i, setup: "Prepare carts around the agreed threshold or item eligibility rule.", action: "Apply the code to each cart.", kind: "Boundary" }
+  ]},
+  { title: "Access", detect: /\b(?:sign[ -]?in|log[ -]?in|account|admin|roles?|permissions?|authori[sz]\w*|private|access)\b/i, questions: [
+    { title: "Role and session rules", prompt: "Which roles can complete the action, and what should a signed-out or unauthorized user see?", match: /\b(unauthori[sz]\w*|signed out|logged out|access denied|forbidden|only admins)\b/i, setup: "Use a signed-out session or a role without the required permission.", action: "Attempt the story’s main action." },
+    { title: "Session expires mid-flow", prompt: "If the session expires during the flow, what happens to the action and any unsaved work?", match: /\b(session expir\w*|session timeout)\b/i, setup: "Start the flow with an active session and let it expire.", action: "Try to finish the action." }
+  ]},
+  { title: "Uploads", detect: /\b(?:upload|attachment|attach a file|import a file)\b/i, questions: [
+    { title: "File types and size limits", prompt: "Which file types and sizes are accepted, and what should happen at the size limit?", match: /\b(file type|file format|extension|\.pdf|\.csv|\.png)\b[^.\n]*\b(size|mb|gb|kb)\b|\b(size|mb|gb|kb)\b[^.\n]*\b(file type|file format|extension|pdf|csv|png)\b/i, setup: "Prepare a disallowed file and files just below, at, and above the agreed limit.", action: "Upload each file separately.", kind: "Boundary" },
+    { title: "Interrupted upload", prompt: "Can users retry or cancel an interrupted upload, and is the partial upload cleaned up?", match: /\b(interrupt\w*|cancel\w*|retr\w*|network failure)\b/i, setup: "Start uploading an allowed file.", action: "Interrupt the connection and retry the upload." }
+  ]},
+  { title: "Payments", detect: /\b(?:payment|credit card|debit card|charge the|refund|billing)\b/i, questions: [
+    { title: "Declines and timeouts", prompt: "What should the user see on a decline or timeout, and what state should the transaction be left in?", match: /\b(declin\w*|payment fail\w*|timeout)\b/i, setup: "Configure the test payment provider to decline or time out.", action: "Submit the payment." },
+    { title: "Repeated submission", prompt: "Can a retry or double-click create a duplicate charge or order?", match: /\b(duplicat\w*|idempoten\w*|double.click|only once)\b/i, setup: "Prepare a valid payment with a delayed response.", action: "Submit it twice in quick succession." }
+  ]},
+  { title: "Input validation", detect: /\b(?:form|submit|email address|field|enter|registration|register)\b/i, questions: [
+    { title: "Missing or invalid input", prompt: "Which inputs are required, and what feedback should users get for missing or invalid values?", match: /\b(invalid|blank|empty|validation|error message|required field)\b/i, setup: "Leave a required value blank or enter an invalid value.", action: "Submit the input." }
+  ]},
+  { title: "Search and filters", detect: /\b(?:search|filter|sort)\b/i, questions: [
+    { title: "No matching results", prompt: "What should the user see when a search or filter matches nothing?", match: /\b(no (?:matching )?(?:results|matches)|empty state|zero results)\b/i, setup: "Use a search or filter with no matching records.", action: "Run the search or apply the filter." }
+  ]},
+  { title: "State changes", detect: /\b(?:sav(?:e|es|ing)|updat(?:e|es|ing)|delet(?:e|es|ing)|creates?|submits?|appl(?:y|ies))\b/i, questions: [
+    { title: "Failure and recovery", prompt: "What should happen if the action fails or the connection drops? Can the user safely retry?", match: /\b(retry|roll[ -]?back|network failure|server error|connection drops|timed out)\b/i, setup: "Arrange a network or service failure during the action.", action: "Attempt the action, restore the service, and try again." }
+  ]}
+];
+
+function splitStory(raw) {
+  const heading = /^\s*(?:#{1,6}\s+)?(?:\*\*|__)?acceptance criteria(?:\*\*|__)?\s*:?\s*(?:\*\*|__)?\s*$/im;
+  const match = heading.exec(raw);
+  return match ? [raw.slice(0, match.index).trim(), raw.slice(match.index + match[0].length).trim()] : [raw.trim(), ""];
+}
+
+function parseCriteria(raw) {
+  const lines = raw.split(/\r?\n/).map(line => ({
+    indent: line.search(/\S/),
+    text: line.trim(),
+    marker: /^(?:[-*+]\s+(?:\[[ xX]\]\s*)?|\d+[.)]\s+|AC\s*-?\s*\d+\s*[:.)-]\s*)/i
+  }));
+  const baseIndent = Math.min(...lines.filter(line => line.marker.test(line.text)).map(line => line.indent));
+  const groups = [];
+  let active = null;
+  for (const line of lines) {
+    if (!line.text) { active = null; continue; }
+    const value = line.text.replace(line.marker, "").replace(/^\*\*(.+)\*\*$/, "$1").trim();
+    if (!value) continue;
+    const gherkinStep = /^(?:given|when|then|and|but)\b/i.test(value);
+    const continuesScenario = active?.scenario && gherkinStep && (!/^given\b/i.test(value) || active.headerOnly);
+    if (continuesScenario || (active && line.indent > baseIndent)) {
+      active.lines.push(value);
+      active.headerOnly = false;
+      continue;
+    }
+    active = { lines: [value], scenario: /^given\b|^scenario(?: outline)?:/i.test(value), headerOnly: /^scenario(?: outline)?:/i.test(value) };
+    groups.push(active);
+  }
+  return [...new Set(groups.map(group => group.lines.join("\n")))];
+}
+
+function criterionCase(criterion) {
+  const lines = criterion.text.split("\n");
+  const given = lines.findIndex(line => /^given\s/i.test(line));
+  const when = lines.findIndex(line => /^when\s/i.test(line));
+  const then = lines.findIndex(line => /^then\s/i.test(line));
+  const clause = (start, end) => lines.slice(start, end === -1 ? undefined : end)
+    .map((line, index) => index === 0 ? line.replace(/^(?:given|when|then)\s+/i, "") : line).join("\n");
+  const completeScenario = given >= 0 && when > given && then > when;
+  const inline = criterion.text.match(/^given\s+(.+?)\s*[,;]?\s+when\s+(.+?)\s*[,;]?\s+then\s+(.+)$/i);
+  const explicitRequirement = /\b(?:must|should|will|can|cannot|can't|may not|is shown|is displayed|is required|is updated|is saved)\b/i.test(criterion.text);
+  const expected = completeScenario ? clause(then, -1) : inline?.[3] || (explicitRequirement && !/^(?:given|when|scenario)\b/i.test(criterion.text) ? criterion.text : clarification);
+  const kind = /\b(?:invalid|expir\w*|error|denied|declin\w*|blank|cannot|fails?|forbidden)\b/i.test(criterion.text)
+    ? "Negative" : /\b(?:minimum|maximum|at least|at most|limit|threshold)\b/i.test(criterion.text) ? "Boundary" : "Functional";
+  const firstLine = (when > given && given >= 0 ? lines[when].replace(/^when\s+/i, "") : lines[0]).replace(/^Scenario(?: outline)?:\s*/i, "");
+  return {
+    criterion: criterion.id, kind,
+    title: firstLine.length > 86 ? firstLine.slice(0, 83) + "…" : firstLine,
+    setup: when > given && given >= 0 ? clause(given, when) : inline?.[1] || "Prepare the user, data, and state described in this criterion.",
+    action: when >= 0 ? clause(when, then > when ? then : -1) : inline?.[2] || "Perform the action described in the acceptance criterion.",
+    expected
+  };
+}
+
+function reviewStory(rawStory, rawCriteria) {
+  const [story, inlineCriteria] = splitStory(rawStory);
+  const criteria = [...new Set([...parseCriteria(inlineCriteria), ...parseCriteria(rawCriteria)])]
+    .map((text, index) => ({ id: "AC-" + (index + 1), text }));
+  const gaps = [];
+  const tests = [];
+  const addGap = (title, prompt, refs = []) => gaps.push({ id: "Q-" + (gaps.length + 1), title, prompt, refs });
+  const addTest = (test) => tests.push({ ...test, id: "T-" + (tests.length + 1) });
+  if (!story) addGap("Story context", "Who needs this change, what are they trying to do, and why?");
+  if (!criteria.length) addGap("Missing acceptance criteria", "What observable outcomes would let QA decide whether this story is complete?");
+  for (const criterion of criteria) {
+    const test = criterionCase(criterion);
+    addTest(test);
+    if (test.expected === clarification) {
+      addGap("Expected outcome for " + criterion.id, "What observable result would make this scenario pass?", [criterion.id]);
+    }
+    const vague = criterion.text.match(/\b(user.friendly|appropriate|reasonable|as needed|correctly|quickly|seamlessly|intuitive|in a timely manner|etc\.|TBD|and\/or)\b/i);
+    if (vague) addGap("Ambiguous wording in " + criterion.id, 'What measurable behavior should QA verify for “' + vague[0] + '”?', [criterion.id]);
+  }
+  const allText = [story, ...criteria.map(value => value.text)].join("\n");
+  for (const rule of rules) {
+    if (!rule.detect.test(allText)) continue;
+    for (const question of rule.questions) {
+      if (criteria.some(criterion => question.match.test(criterion.text))) continue;
+      addGap(question.title, question.prompt);
+      addTest({ title: question.title, criterion: null, kind: question.kind || "Negative", setup: question.setup, action: question.action, expected: clarification });
+    }
+  }
+  if (!tests.length && story) {
+    addTest({ title: "Complete the story’s main workflow", criterion: null, kind: "Functional", setup: "Prepare the actor and starting conditions described in the story.", action: "Attempt the main action described in the user story.", expected: clarification });
+  }
+  return { story, criteria, gaps, tests };
+}
+
+function toMarkdown(report) {
+  const singleLine = value => value.replace(/\s+/g, " ").trim();
+  const sections = ["# Story to Tests — QA review"];
+  if (report.story) sections.push("## User story\n\n" + report.story);
+  sections.push("## Gaps and questions\n\n" + (report.gaps.map(gap =>
+    `- **${gap.id} · ${gap.title}** — ${gap.prompt}${gap.refs.length ? " (" + gap.refs.join(", ") + ")" : ""}`
+  ).join("\n") || "No gaps flagged by the current rules."));
+  if (report.checkoutNotes?.length) {
+    const notes = report.checkoutNotes.map(note => [
+      `### ${note.title}`,
+      `- Question: ${singleLine(note.question)}`,
+      `- Status: ${note.status === "answered" ? "Answered" : "Open"}`,
+      ...(note.answer ? [`- Agreed behavior: ${singleLine(note.answer)}`] : []),
+      ...note.suggestions.map(option => `- Suggested option: ${singleLine(option)}`)
+    ].join("\n"));
+    sections.push("## Checkout review notes\n\n" + notes.join("\n\n"));
+  }
+  sections.push("## Draft test cases\n\n" + report.tests.map(test => [
+    `### ${test.id} · ${test.title}`,
+    `- Type: ${test.kind}`,
+    `- Criterion: ${test.criterion || "Unmapped QA suggestion"}`,
+    `- Setup: ${singleLine(test.setup)}`,
+    `- Action: ${singleLine(test.action)}`,
+    `- Expected: ${singleLine(test.expected)}`
+  ].join("\n")).join("\n\n"));
+  sections.push("## Acceptance criteria coverage\n\n" + (report.criteria.map(criterion => {
+    const linked = report.tests.filter(test => test.criterion === criterion.id);
+    const status = linked.some(test => test.expected !== clarification) ? "Draft mapped" : "Needs clarification";
+    return `- **${criterion.id}** · ${singleLine(criterion.text)} → ${linked.map(test => test.id).join(", ") || "No draft"} (${status})`;
+  }).join("\n") || "Add acceptance criteria to map test coverage."));
+  return sections.join("\n\n") + "\n";
+}
+</script>
+<script>
+const sampleStory = "As a shopper, I want to apply a discount code at checkout so that I can save on my order.";
+const sampleCriteria = "1. Given my cart contains an eligible item\n   When I apply a valid discount code\n   Then the order total decreases by the discount amount\n2. An unknown code must show an error and keep the order total unchanged.";
+const byId = (id) => document.getElementById(id);
+const storyInput = byId("story");
+const criteriaInput = byId("criteria");
+const tabs = [...document.querySelectorAll("[role=tab]")];
+const results = byId("results");
+const tabList = document.querySelector(".tabs");
+const feedback = byId("feedback");
+let report = null;
+let selectedTab = "gaps";
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function card(id, title, warning = false) {
+  const item = element("article", null, "item");
+  const header = element("h3", null, "item-title");
+  header.append(element("span", id, warning ? "id warn" : "id"), element("span", title));
+  item.append(header);
+  return item;
+}
+
+function render() {
+  results.replaceChildren();
+  if (!report) {
+    results.removeAttribute("role");
+    results.removeAttribute("aria-labelledby");
+    results.append(element("p", "Review a story to see questions, draft tests, and coverage here.", "empty"));
+    return;
+  }
+  for (const tab of tabs) {
+    const active = tab.dataset.tab === selectedTab;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
+  results.setAttribute("role", "tabpanel");
+  results.setAttribute("aria-labelledby", selectedTab + "-tab");
+  const list = element("div", null, "items");
+  if (selectedTab === "gaps") {
+    for (const gap of report.gaps) {
+      const item = card(gap.id, gap.title, true);
+      item.append(element("p", gap.prompt));
+      list.append(item);
+    }
+  } else if (selectedTab === "tests") {
+    for (const test of report.tests) {
+      const item = card(test.id, test.title);
+      item.append(element("div", test.kind + " · " + (test.criterion || "Unmapped QA suggestion"), "case-kind"));
+      const details = element("dl", null, "case-data");
+      for (const [term, value] of [["Setup", test.setup], ["Action", test.action], ["Expected", test.expected]]) {
+        details.append(element("dt", term), element("dd", value));
+      }
+      item.append(details);
+      list.append(item);
+    }
+  } else {
+    for (const criterion of report.criteria) {
+      const linked = report.tests.filter(test => test.criterion === criterion.id);
+      const status = linked.some(test => test.expected !== clarification) ? "Draft mapped" : "Needs clarification";
+      const item = card(criterion.id, status, status === "Needs clarification");
+      item.append(element("p", criterion.text), element("div", linked.map(test => test.id).join(", ") || "No draft test", "case-kind"));
+      list.append(item);
+    }
+  }
+  if (!list.childElementCount) {
+    const message = selectedTab === "coverage" ? "Add acceptance criteria to map them to draft tests."
+      : selectedTab === "tests" ? "Add story context or an acceptance criterion to draft a test." : "No gaps flagged by the current rules.";
+    list.append(element("p", message, "empty"));
+  }
+  results.append(list);
+}
+
+function showFeedback(message) {
+  feedback.hidden = !message;
+  feedback.textContent = message;
+}
+
+function setReport(next, announce = false) {
+  report = next;
+  selectedTab = "gaps";
+  byId("stats").hidden = !report;
+  tabList.hidden = !report;
+  byId("copy").disabled = !report;
+  if (report) {
+    byId("gap-count").textContent = report.gaps.length;
+    byId("test-count").textContent = report.tests.length;
+    const mapped = report.criteria.filter(criterion => report.tests.some(test =>
+      test.criterion === criterion.id && test.expected !== clarification)).length;
+    byId("coverage-count").textContent = mapped + "/" + report.criteria.length;
+  }
+  showFeedback(announce ? "Review ready." : "");
+  render();
+}
+
+function loadSample() {
+  storyInput.value = sampleStory;
+  criteriaInput.value = sampleCriteria;
+  byId("form-error").hidden = true;
+  setReport(reviewStory(sampleStory, sampleCriteria));
+}
+
+byId("sample").addEventListener("click", loadSample);
+byId("clear").addEventListener("click", () => {
+  storyInput.value = criteriaInput.value = "";
+  byId("form-error").hidden = true;
+  setReport(null);
+  storyInput.focus();
+});
+byId("story-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const error = byId("form-error");
+  if (!storyInput.value.trim() && !criteriaInput.value.trim()) {
+    error.textContent = "Enter a user story or an acceptance criterion to start.";
+    error.hidden = false;
+    storyInput.focus();
+    return;
+  }
+  error.hidden = true;
+  setReport(reviewStory(storyInput.value, criteriaInput.value), true);
+});
+for (const input of [storyInput, criteriaInput]) {
+  input.addEventListener("input", () => {
+    byId("form-error").hidden = true;
+    if (report) {
+      byId("copy").disabled = true;
+      showFeedback("Story edited. Run the review again to update the report.");
+    }
+  });
+}
+for (const tab of tabs) {
+  tab.addEventListener("click", () => { selectedTab = tab.dataset.tab; render(); });
+  tab.addEventListener("keydown", event => {
+    const index = tabs.indexOf(tab);
+    const next = { ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next].click();
+    tabs[next].focus();
+  });
+}
+byId("copy").addEventListener("click", async () => {
+  const markdown = toMarkdown(report);
+  try {
+    await navigator.clipboard.writeText(markdown);
+    showFeedback("Markdown copied.");
+  } catch {
+    const preview = element("textarea");
+    preview.value = markdown;
+    preview.readOnly = true;
+    preview.setAttribute("aria-label", "Report Markdown");
+    preview.style.marginTop = "12px";
+    results.append(preview);
+    preview.select();
+    if (document.execCommand("copy")) {
+      preview.remove();
+      byId("copy").focus();
+      showFeedback("Markdown copied.");
+    } else {
+      showFeedback("Markdown selected below. Press Ctrl+C or Command+C to copy.");
+    }
+  }
+});
+loadSample();
+</script>
+</body>
+</html>
